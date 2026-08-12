@@ -1,0 +1,6 @@
+.DS_Store
+.swiftpm/
+native-wkwebview/.build/
+electron/node_modules/
+npm-debug.log*
+
