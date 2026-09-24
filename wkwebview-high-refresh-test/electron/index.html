@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width">
+  <title>Electron FPS Test</title>
+  <style>
+    :root { color-scheme: dark; font: 14px -apple-system, BlinkMacSystemFont, sans-serif; background: #090b10; color: #e8edf5; }
+    body { margin: 0; padding: 22px; }
+    .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    .panel { background: #121722; border: 1px solid #273044; border-radius: 12px; padding: 18px; }
+    .fps { font-size: 96px; line-height: 1; font-variant-numeric: tabular-nums; font-weight: 750; color: #65e6a7; }
+    .label { color: #94a1b8; text-transform: uppercase; letter-spacing: .08em; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat strong { display: block; font-size: 27px; font-variant-numeric: tabular-nums; }
+    #stage { height: 160px; margin: 18px 0; border-radius: 10px; overflow: hidden; position: relative; background: linear-gradient(110deg,#15243c,#24193b); }
+    #orb { width: 74px; height: 74px; border-radius: 50%; position: absolute; top: 43px; background: radial-gradient(circle at 35% 30%,white,#4af,#714bd8 72%); box-shadow: 0 0 38px #4af8; will-change: transform; }
+    table { border-collapse: collapse; width: 100%; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    td { padding: 4px 7px; border-bottom: 1px solid #20283a; vertical-align: top; overflow-wrap: anywhere; }
+    td:first-child { width: 31%; color: #9cacbe; }
+    button { color: #e8edf5; background: #27334a; border: 0; padding: 9px 13px; border-radius: 7px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <section class="panel">
+      <div class="label">requestAnimationFrame</div>
+      <div><span id="fps" class="fps">—</span> FPS</div>
+      <div class="stats">
+        <div class="stat"><span class="label">Min</span><strong id="min">—</strong></div>
+        <div class="stat"><span class="label">Average</span><strong id="avg">—</strong></div>
+        <div class="stat"><span class="label">Max</span><strong id="max">—</strong></div>
+      </div>
+      <div id="stage"><div id="orb"></div></div>
+      <div>Samples: <span id="samples">0</span> · rAF interval min/max: <span id="intervals">—</span> ms</div>
+      <button id="reset">Reset statistics</button>
+    </section>
+    <section class="panel"><div class="label">Runtime state</div><table id="runtime"></table></section>
+  </div>
+  <section class="panel" style="margin-top:18px"><div class="label">Electron host / display</div><table id="host"></table></section>
+  <script src="renderer.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+name: FPS result report
+description: Report native WKWebView A/B measurements
+title: "Result: macOS [version/build], [hardware]"
+labels: [result]
+body:
+  - type: input
+    id: os
+    attributes:
+      label: macOS version and build
+      placeholder: "26.6.1 (25G76)"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: "MacBook Pro Mac17,7, Apple M5 Max"
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Display and selected refresh rate
+      placeholder: "Built-in ProMotion, 120 Hz"
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Xcode and SDK
+      placeholder: "Xcode 26.6, macOS 26.5 SDK"
+    validations:
+      required: true
+  - type: dropdown
+    id: power
+    attributes:
+      label: Low Power Mode
+      options: [Off, On]
+    validations:
+      required: true
+  - type: input
+    id: default
+    attributes:
+      label: Default WKWebView FPS
+    validations:
+      required: true
+  - type: input
+    id: unlocked
+    attributes:
+      label: Private-unlocked FPS
+    validations:
+      required: true
+  - type: input
+    id: locked
+    attributes:
+      label: Private-locked FPS
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Include focus/fullscreen state, external displays, and Electron control result if tested.
+

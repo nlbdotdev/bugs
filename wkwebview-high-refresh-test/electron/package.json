@@ -1,0 +1,13 @@
+{
+  "name": "electron-fps-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Electron requestAnimationFrame FPS test",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "43.4.0"
+  }
+}

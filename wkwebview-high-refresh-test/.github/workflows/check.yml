@@ -1,0 +1,34 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  native:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native WKWebView harness
+        working-directory: native-wkwebview
+        run: swift build -c release
+
+  electron-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: electron/package-lock.json
+      - name: Install package metadata
+        working-directory: electron
+        run: npm ci --ignore-scripts
+      - name: Check JavaScript syntax
+        working-directory: electron
+        run: |
+          node --check main.js
+          node --check preload.js
+          node --check renderer.js
+
